@@ -11,7 +11,7 @@ homepage = "https://github.com/Newlifer/mik32-runtime"
 documentation = "https://docs.rs/mik32-runtime-macros"
 readme = "README.md"
 keywords = ["mik32", "risc-v", "embedded"]
-categories = ["embedded", "development-tools::procedural-macro"]
+categories = ["embedded"]
 include = ["/src/**", "/Cargo.toml", "/README.md"]
 
 [lib]
