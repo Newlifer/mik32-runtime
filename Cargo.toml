@@ -2,10 +2,29 @@
 name = "mik32-runtime"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
+authors = ["Alex Newlifer <alex.newlifer@gmail.com>"]
 description = "Minimal Rust runtime for the MIK32 Amur microcontroller"
 license = "CC0-1.0"
+repository = "https://github.com/Newlifer/mik32-runtime"
+homepage = "https://github.com/Newlifer/mik32-runtime"
+documentation = "https://docs.rs/mik32-runtime"
+readme = "README.md"
 keywords = ["mik32", "risc-v", "embedded", "runtime"]
 categories = ["embedded", "no-std", "hardware-support"]
+include = [
+    "/src/**",
+    "/examples/**",
+    "/Cargo.toml",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE-CC0",
+    "/build.rs",
+    "/link.x",
+    "/sections.lds",
+    "/memory_default.x",
+    "/memory_spifi.x",
+]
 
 [workspace]
 members = ["macros"]
@@ -29,3 +48,7 @@ codegen-units = 1
 debug = 2
 lto = true
 opt-level = "s"
+
+[package.metadata.docs.rs]
+default-target = "riscv32imc-unknown-none-elf"
+targets = ["riscv32imc-unknown-none-elf"]

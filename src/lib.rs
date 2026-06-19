@@ -1,5 +1,6 @@
 #![no_std]
 #![no_main]
+#![doc = include_str!("../README.md")]
 
 #[cfg(all(feature = "memory-default", feature = "memory-spifi"))]
 compile_error!("features `memory-default` and `memory-spifi` are mutually exclusive");

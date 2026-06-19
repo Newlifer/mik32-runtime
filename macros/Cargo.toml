@@ -2,8 +2,17 @@
 name = "mik32-runtime-macros"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
+authors = ["Alex Newlifer <alex.newlifer@gmail.com>"]
 description = "Procedural macros for mik32-runtime"
 license = "CC0-1.0"
+repository = "https://github.com/Newlifer/mik32-runtime"
+homepage = "https://github.com/Newlifer/mik32-runtime"
+documentation = "https://docs.rs/mik32-runtime-macros"
+readme = "README.md"
+keywords = ["mik32", "risc-v", "embedded"]
+categories = ["embedded", "development-tools::procedural-macro"]
+include = ["/src/**", "/Cargo.toml", "/README.md"]
 
 [lib]
 proc-macro = true
