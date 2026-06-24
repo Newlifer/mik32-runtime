@@ -11,4 +11,7 @@ compile_error!("enable either `memory-default` or `memory-spifi`");
 #[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
 mod asm;
 
+#[cfg(any(target_arch = "riscv32", target_arch = "riscv64"))]
+pub mod interrupt;
+
 pub use mik32_runtime_macros::entry;

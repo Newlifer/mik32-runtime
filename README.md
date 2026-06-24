@@ -52,6 +52,24 @@ fn trap() {
 Приложение также должно определить `#[panic_handler]`. Функция `#[entry]`
 обязана иметь сигнатуру `[unsafe] fn() -> !`.
 
+## Прерывания и critical-section
+
+Runtime экспортирует `mik32_runtime::interrupt` с базовыми операциями:
+
+- `interrupt::disable()` выключает `mstatus.MIE` и `mie.MEIE`, возвращая прежнее состояние;
+- `unsafe interrupt::restore(state)` восстанавливает состояние после `disable`;
+- `unsafe interrupt::enable()` включает `mstatus.MIE` и `mie.MEIE`;
+- `interrupt::free(|| { ... })` выполняет замыкание в локальной критической секции.
+
+Если приложению нужен стандартный backend для crate `critical-section`, включите feature
+`critical-section`:
+
+```toml
+mik32-runtime = { version = "0.1", features = ["critical-section"] }
+```
+
+После этого `critical_section::with` будет использовать single-hart реализацию runtime.
+
 ## Карта памяти
 
 По умолчанию включена feature `memory-default`:
