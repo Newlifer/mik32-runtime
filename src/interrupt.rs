@@ -39,19 +39,6 @@ impl RestoreState {
         }
     }
 
-    #[inline]
-    #[cfg(feature = "critical-section")]
-    const fn bits(self) -> usize {
-        self.bits
-    }
-
-    #[inline]
-    #[cfg(feature = "critical-section")]
-    const unsafe fn from_bits(bits: usize) -> Self {
-        Self {
-            bits: bits & (MSTATUS_MIE | MIE_MEIE),
-        }
-    }
 }
 
 /// Disables global machine interrupts and machine external interrupts.
@@ -168,22 +155,55 @@ pub fn free<R>(f: impl FnOnce() -> R) -> R {
 
 #[cfg(feature = "critical-section")]
 mod critical_section_impl {
-    use super::{RestoreState, disable, restore};
+    use super::MSTATUS_MIE;
+    use core::arch::asm;
     use critical_section::{Impl, RawRestoreState, set_impl};
 
     struct SingleHartCriticalSection;
 
     set_impl!(SingleHartCriticalSection);
 
+    #[inline]
+    fn disable_global_interrupts() -> bool {
+        let mstatus: usize;
+
+        // SAFETY: CSR access is a single-hart machine-mode operation. Clearing
+        // mstatus.MIE masks interrupt handlers without changing mie.MEIE.
+        unsafe {
+            asm!(
+                "csrrc {mstatus}, mstatus, {mask}",
+                mstatus = out(reg) mstatus,
+                mask = in(reg) MSTATUS_MIE,
+                options(nostack),
+            );
+        }
+
+        mstatus & MSTATUS_MIE != 0
+    }
+
+    #[inline]
+    unsafe fn restore_global_interrupts(was_enabled: bool) {
+        if was_enabled {
+            // SAFETY: `was_enabled` is the raw value returned by `acquire`.
+            unsafe {
+                asm!(
+                    "csrrs zero, mstatus, {mask}",
+                    mask = in(reg) MSTATUS_MIE,
+                    options(nostack),
+                );
+            }
+        }
+    }
+
     unsafe impl Impl for SingleHartCriticalSection {
         unsafe fn acquire() -> RawRestoreState {
-            disable().bits()
+            disable_global_interrupts()
         }
 
         unsafe fn release(state: RawRestoreState) {
             // SAFETY: `state` is the raw value returned by `acquire`.
             unsafe {
-                restore(RestoreState::from_bits(state));
+                restore_global_interrupts(state);
             }
         }
     }
