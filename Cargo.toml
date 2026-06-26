@@ -1,6 +1,6 @@
 [package]
 name = "mik32-runtime"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.85"
 authors = ["Alex Newlifer <alex.newlifer@gmail.com>"]
@@ -17,7 +17,6 @@ include = [
     "/examples/**",
     "/Cargo.toml",
     "/README.md",
-    "/CHANGELOG.md",
     "/LICENSE-CC0",
     "/build.rs",
     "/link.x",
